@@ -1,0 +1,20 @@
+{{- if and .Params.Moved (not (eq .Parent site.Home)) -}}
+   {{- $path := .Path -}}
+   {{- $alias := index .Aliases 0 -}}
+   {{- $targetPath := add (replace $path .Section $alias 1) "/index.html" -}}
+
+   {{- $aliasTemplate := resources.Get "alias.html" -}}
+   {{- $aliasFile := resources.ExecuteAsTemplate $targetPath . $aliasTemplate -}}
+   {{- $aliasFile.Publish -}}
+{{- else -}}
+   <!doctype html>
+   <html lang="{{- site.Language.LanguageCode -}}">
+      <head>
+         <title>{{- .Permalink -}}</title>
+         <link rel="canonical" href="{{- .Permalink -}}" />
+         <meta name="robots" content="noindex" />
+         <meta charset="utf-8" />
+         <meta http-equiv="refresh" content="0; url={{- .Permalink -}}" />
+      </head>
+   </html>
+{{- end -}}
