@@ -1,0 +1,6 @@
+{{ define "main" }}
+   <h1>{{ .Title }}</h1>
+   <h4>{{ templates.Current.Filename }}</h4>
+   {{ warnf "%s -- %s " .Title templates.Current.Filename }}
+   {{ .Content }}
+{{ end }}

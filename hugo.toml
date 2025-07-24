@@ -1,0 +1,4 @@
+baseURL      = 'https://example.org/'
+languageCode = 'en-US'
+title        = 'Topic 55405 Contact Page'
+disableKinds = ['rss', 'sitemap', 'taxonomy', 'term']

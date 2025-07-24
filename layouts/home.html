@@ -1,0 +1,9 @@
+{{ define "main" }}
+   <h1>{{ .Title }}</h1>
+   <h4>{{ templates.Current.Filename }}</h4>
+   {{ warnf "%s -- %s " .Title templates.Current.Filename }}
+   {{ range site.RegularPages }}
+      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+      {{ .Summary }}
+   {{ end }}
+{{ end }}
