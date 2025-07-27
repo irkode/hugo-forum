@@ -1,4 +1,5 @@
 baseURL      = 'https://example.org/'
 languageCode = 'en-US'
-title        = 'Topic 55405 Contact Page'
+title        = 'Topic 55440 About Me'
 disableKinds = ['rss', 'sitemap', 'taxonomy', 'term']
+theme        = 'mytheme'
