@@ -1,0 +1,23 @@
+baseURL: https://example.org/
+languageCode: en-US
+title: My New Hugo Site
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 10
+    - name: Posts
+      pageRef: /posts
+      weight: 20
+    - name: Tags
+      pageRef: /tags
+      weight: 30
+module:
+  mounts:
+    - source: content/en
+      target: content
+  imports:
+    - path: c:/_my/module
+  hugoVersion:
+    extended: false
+    min: 0.146.0
