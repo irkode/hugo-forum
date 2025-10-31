@@ -1,0 +1,6 @@
+module:
+  mounts:
+  - source: content/en
+    target: content
+  - source: c:/_my/module/README_ONE.md
+    target: content/readme/index.md

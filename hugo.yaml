@@ -12,12 +12,8 @@ menus:
     - name: Tags
       pageRef: /tags
       weight: 30
-module:
-  mounts:
-    - source: content/en
-      target: content
-  imports:
-    - path: c:/_my/module
-  hugoVersion:
-    extended: false
-    min: 0.146.0
+# module:
+#   _merge: deep
+#   mounts:
+#   - source: content/en
+#     target: content
