@@ -1,7 +1,14 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
+      {{ if .Aliases }}
+        <h3>Also known as:</h3>
+          <ul>
+          {{ range .Aliases}}<li>{{ . }}</li>{{end}}
+        </ul>
+      {{ end }}
   {{ .Content }}
+  <hr />
   {{ range .Pages }}
-    <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
   {{ end }}
 {{ end }}
