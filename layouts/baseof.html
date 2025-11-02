@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+{{ if .IsHome }}
+  {{ range $taxonomy, $_ := site.Taxonomies }}
+    {{ range $term, $_ := . }}
+      {{ if findRE `[^\pL\pN\s_\-\#\+\.\@\~]` $term }}
+        {{ errorf `The term %q in taxonomy %q is invalid. Taxonomy terms may contain Unicode letters, Unicode numbers, spaces, and any of the following characters: "_", "-", "#", "+", ".", "@", and "~".` $term $taxonomy }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header>
+    <h4>{{ .Path }} : {{ templates.Current.Name}}</h4>
+    {{ partial "header.html" . }}
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    {{ partial "footer.html" . }}
+  </footer>
+</body>
+</html>
