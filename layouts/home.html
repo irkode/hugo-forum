@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <h3> .Pages </h3>
+  <ul>
+  {{ range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+  <h3> .RegularPages </h3>
+  <ul>
+  {{ range .RegularPages }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+  <h3> .RegularPagesRecursive </h3>
+  <ul>
+  {{ range .RegularPagesRecursive }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+  <h3> site.Sections </h3>
+  <ul>
+  {{ range site.Sections }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+  <h3> site.RegularPages </h3>
+  <ul>
+  {{ range site.RegularPages }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+  <h3> site.Pages </h3>
+  <ul>
+  {{ range site.Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+  {{ end }}
+  </ul>
+{{ end }}

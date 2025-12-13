@@ -1,0 +1,21 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-US'
+title = 'My New Hugo Site'
+
+disableKinds = ['rss','sitemap','taxonomy','term']
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Posts'
+    pageRef = '/posts'
+    weight = 20
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.152.2'
