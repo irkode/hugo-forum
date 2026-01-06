@@ -1,0 +1,12 @@
+{{ range $file := slice "js/ansi-up.js" "js/fancy-ansi.js"}}
+  {{- with resources.Get $file }}
+    {{- $opts := dict "targetPath" (path.Join "/" $file) "minify" (not hugo.IsDevelopment) }}
+    {{- with . | js.Build $opts }}
+      {{ warnf "successful published to %s" .RelPermalink }}
+    {{ else }}
+      {{- warnf "jsBuild failed: [ %s ]" $file }}
+    {{- end }}
+  {{- end }}
+{{ else }}
+  {{- warnf "resource not found: [ %s ]" $file }}
+{{- end }}

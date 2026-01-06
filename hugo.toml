@@ -1,0 +1,10 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-US'
+title = 'Topic-56513: Ansi Colored Code Blocks'
+
+ignoreLogs = ['warning-home-page-is-leaf-bundle']
+disableKinds = [ 'rss', 'sitemap', 'taxonomy', 'terms']
+ 
+[module.hugoVersion]
+  extended = false
+  min = '0.146.0'

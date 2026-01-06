@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "ansi_up": "^6.0.6",
+    "fancy-ansi": "^0.1.3"
+  }
+}
