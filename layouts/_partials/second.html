@@ -1,0 +1,7 @@
+  {{- warnf "Partial: %s" templates.Current.Name}}
+
+  {{- partial "inline/inline-partial.html"}}
+
+  {{- define "_partials/inline/inline-partial" -}}
+    {{- warnf "UPDATE Inline: SECOND %s" templates.Current.Name}}
+  {{- end }}
