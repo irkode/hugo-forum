@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <h1>PAGE: {{ .Title }}</h1>
+  {{ highlight (.Params | jsonify (dict "indent" "  ")) "JSON" }}
+  <h2>TAGS</h2>
+  {{ partial "terms.html" (dict "taxonomy" "links" "page" .) }}
+{{ end }}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.Locale }}" dir="{{ or .Language.Direction `ltr` }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <header>
+    {{ partial "header.html" . }}
+    <h6 style="color:red">{{ templates.Current.Name }}</h6>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    {{ partial "footer.html" . }}
+  </footer>
+</body>
+</html>

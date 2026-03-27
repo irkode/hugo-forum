@@ -1,0 +1,15 @@
+{{ define "main" }}
+  {{ $SourcePage := index .Pages 0 }}
+
+  {{ $cityPage := index .Pages 0 }}
+
+  {{ $serviceID := index (split .LinkTitle "_") 1}}
+  {{ $servicePage := index (where (where site.RegularPages "Section" "services") "Params.id" $serviceID) 0 }}
+
+  <h1>{{ $servicePage.Title }}</h1>
+  <h3>linked from: {{ $SourcePage.Title }} [ id: {{ $SourcePage.Params.Id }} ]</h3>
+  {{ highlight ($SourcePage.Params | jsonify (dict "indent" "  ")) "JSON" }}
+  <h2>{{ $servicePage.Title }}</h2>
+  {{ $servicePage.Render "view_service" }}
+
+{{ end }}

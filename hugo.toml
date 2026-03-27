@@ -1,0 +1,35 @@
+baseURL = 'https://example.org/'
+title = 'My New Hugo Project'
+locale = 'en-US'
+
+disableKinds = [ 'rss', 'sitemap']
+
+[taxonomies]
+link = 'links'
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Cities'
+    pageRef = '/cities'
+    weight = 30
+
+  [[menus.main]]
+    name = 'Links'
+    pageRef = '/links'
+    weight = 30
+
+
+  [[menus.main]]
+    name = 'Services'
+    pageRef = '/services'
+    weight = 20
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.146.0'
